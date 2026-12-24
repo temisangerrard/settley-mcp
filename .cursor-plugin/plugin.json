@@ -1,0 +1,22 @@
+{
+  "name": "settley",
+  "description": "Read-only Settley tools: overview, protocol and Phase 1 status on Base, FAQs, GitBook docs and official links.",
+  "version": "0.1.0",
+  "author": {
+    "name": "Settley",
+    "email": "hello@settley.co",
+    "url": "https://settley.co"
+  },
+  "homepage": "https://settley.co",
+  "repository": "https://github.com/temisangerrard/settley-mcp",
+  "license": "MIT",
+  "keywords": [
+    "settley",
+    "real-estate",
+    "property",
+    "fractional-ownership",
+    "base",
+    "rwa",
+    "mcp"
+  ]
+}

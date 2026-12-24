@@ -1,0 +1,15 @@
+{
+  "mcpServers": {
+    "settley": {
+      "command": "npx",
+      "args": [
+        "-y",
+        "github:temisangerrard/settley-mcp"
+      ]
+    },
+    "settley-docs": {
+      "type": "http",
+      "url": "https://settley.gitbook.io/settley/~gitbook/mcp"
+    }
+  }
+}

@@ -1,0 +1,54 @@
+{
+  "name": "settley-mcp",
+  "version": "0.1.0",
+  "description": "Read-only MCP server and plugin for Settley: fractional property ownership and onchain deed recording on Base.",
+  "license": "MIT",
+  "author": "Temisan Gerrard Agbajoh",
+  "homepage": "https://settley.co",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/temisangerrard/settley-mcp.git"
+  },
+  "bugs": {
+    "url": "https://github.com/temisangerrard/settley-mcp/issues"
+  },
+  "keywords": [
+    "mcp",
+    "model-context-protocol",
+    "settley",
+    "real-estate",
+    "property",
+    "base",
+    "plugin"
+  ],
+  "type": "module",
+  "bin": {
+    "settley-mcp": "dist/index.js"
+  },
+  "main": "dist/index.js",
+  "files": [
+    "dist",
+    "skills",
+    ".cursor-plugin",
+    ".mcp.json",
+    "README.md",
+    "LICENSE"
+  ],
+  "engines": {
+    "node": ">=18"
+  },
+  "scripts": {
+    "build": "tsc -p tsconfig.json && chmod +x dist/index.js",
+    "start": "node dist/index.js",
+    "prepare": "npm run build",
+    "smoke": "npm run build && node scripts/smoke-test.mjs"
+  },
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "^1.32.3",
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.12",
+    "typescript": "^7.1.2"
+  }
+}
