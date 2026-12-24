@@ -8,6 +8,7 @@ export const SNAPSHOT_DATE = "2026-12-24";
 
 export const URLS = {
   site: "https://settley.co",
+  listings: "https://settley.co/listings",
   faqs: "https://settley.co/faqs",
   protocol: "https://settley.co/protocol",
   whitepaper: "https://settley.co/papers/settley-conditional-liquidity-infrastructure.pdf",
@@ -27,15 +28,15 @@ export const CONTACTS = {
 
 /**
  * Settley's own asset-agnostic positioning, used for the framing this server adds.
- * Text quoted from settley.co (below) is kept exactly as published; settley.co
- * currently describes Settley through property examples and workflows.
+ * Text quoted from settley.co (below) is kept exactly as published; actual
+ * property examples and workflows stay property-specific where published that way.
  */
 export const POSITIONING = {
   tagline: "Buy assets. Lend against them. Raise without selling.",
   summary:
     "Settley is asset-agnostic infrastructure for fractional real-world asset (RWA) ownership and onchain deed and settlement recording on Base, spanning assets from property to physical commodities rather than real estate alone.",
   note:
-    "Quoted settley.co text below is reproduced as published. settley.co currently describes Settley through property examples and workflows.",
+    "Quoted settley.co text below is reproduced as published. Property examples and workflows stay property-specific where settley.co presents them that way.",
 } as const;
 
 export interface Faq {
@@ -44,32 +45,32 @@ export interface Faq {
 }
 
 export const OVERVIEW_FALLBACK = {
-  title: "Settley | Buy a share in property. Raise without selling.",
-  tagline: "Buy property. Lend against it. Raise without selling.",
+  title: "Settley | Buy a share in real assets. Raise without selling.",
+  tagline: "Buy assets. Lend against them. Raise without selling.",
   summary:
-    "Settley gives owners a way to raise capital, buyers a way to own a share, and lenders a way to fund property-backed opportunities without anyone buying or selling the whole asset.",
-  structureNote: "Every property on Settley is legally structured before it goes live on the platform.",
+    "Settley gives owners a way to raise capital, buyers a way to own a share, and lenders a way to fund asset-backed opportunities without anyone buying or selling the whole asset.",
+  structureNote: "Every asset must be legally structured before it goes live on the platform.",
   paths: [
     {
-      audience: "Property owners",
-      label: "I own a property",
+      audience: "Asset owners",
+      label: "I own an asset",
       headline: "Raise without selling the whole asset",
       description:
-        "List your property, set your raise terms, and access capital from buyers and lenders while keeping ownership intact.",
+        "List your asset, set your raise terms, and access capital from buyers and lenders while keeping ownership intact.",
     },
     {
       audience: "Buyers / investors",
       label: "I want to invest",
-      headline: "Own a legally structured property share",
+      headline: "Own a legally structured asset share",
       description:
-        "Browse available properties and secure an ownership stake from a fraction of the full asset value.",
+        "Browse available listings and secure an ownership stake from a fraction of the full asset value.",
     },
     {
       audience: "Asset deployers",
       label: "I deploy assets",
-      headline: "Bring property inventory to ready capital",
+      headline: "Bring asset inventory to ready capital",
       description:
-        "Bring your property inventory to qualified buyers and lenders with the right structure and ownership records already in place.",
+        "Bring your asset inventory to qualified buyers and lenders with the right structure and ownership records already in place.",
     },
   ],
 };
@@ -78,32 +79,32 @@ export const FAQS_FALLBACK: Faq[] = [
   {
     question: "Is Settley legally safe?",
     answer:
-      "Every property is legally structured before it goes live. Ownership terms, documents, and participant records are prepared so buyers, owners, and lenders understand what they are entering before they commit.",
+      "Every asset must be legally structured before it goes live. Ownership terms, documents, and participant records are prepared so buyers, owners, and lenders understand what they are entering before they commit.",
   },
   {
     question: "What is Settley?",
     answer:
-      "Settley helps people own a share of property, fund property-backed opportunities, or raise capital from property without forcing a whole-asset sale.",
+      "Settley helps people own a share of an asset, fund asset-backed opportunities, or raise capital from assets without forcing a whole-asset sale.",
   },
   {
     question: "How does Settley work?",
     answer:
-      "Owners list a property and set terms. Settley structures the ownership records. Buyers can secure a documented ownership stake, and lenders can fund property-backed positions where available.",
+      "Owners list an asset and set terms. Settley structures the ownership records. Buyers can secure a documented ownership stake, and lenders can fund asset-backed positions where available.",
   },
   {
     question: "How is ownership documented?",
     answer:
-      "Ownership is tied to the legal structure and records prepared for each property. The property page explains what the ownership stake represents before a buyer participates.",
+      "Ownership is tied to the legal structure and records prepared for each asset. The listing explains what the ownership stake represents before a buyer participates.",
   },
   {
     question: "Can owners raise capital without selling the whole asset?",
     answer:
-      "Yes. Owners can set raise terms and make part of the property available to buyers or lenders while keeping the rest of the asset intact.",
+      "Yes. Owners can set raise terms and make part of the asset available to buyers or lenders while keeping the rest of the asset intact.",
   },
   {
     question: "What is the minimum investment?",
     answer:
-      "Minimums can vary by property, structure, and jurisdiction. Each property page should show the participation terms before you make a decision.",
+      "Minimums can vary by asset, structure, and jurisdiction. Each listing should show the participation terms before you make a decision.",
   },
   {
     question: "How does Settley ensure compliance with legal regulations?",
@@ -148,7 +149,7 @@ export const PROTOCOL_FALLBACK = {
   statusLabel: "Current status",
   statusIntro: "Built from the property wedge toward real-asset infrastructure.",
   phases: [
-    "Phase 1 live: tokenized property purchases and onchain deed recording on Base.",
+    "Phase 1 proof of concept: tokenized property purchases and onchain deed recording on Base.",
     "Phase 2 in progress: settlement and recovery layer, starting with a Kenya diaspora real estate proof-of-concept.",
   ],
   whitepaperPdf: URLS.whitepaper,

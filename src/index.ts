@@ -61,14 +61,20 @@ async function getOverview(includeFaqs: boolean) {
   try {
     const strings = extractPageStrings(await fetchText(URLS.site));
     const summary = strings.find((s) => s.startsWith("Settley gives owners a way"));
-    const structureNote = strings.find((s) => s.startsWith("Every property on Settley is legally structured"));
+    const structureNote = strings.find(
+      (s) => s.startsWith("Every asset must be legally structured") || s.startsWith("Every property on Settley is legally structured"),
+    );
     const paths = OVERVIEW_FALLBACK.paths.map((p) => {
-      const i = strings.indexOf(p.label);
-      if (i < 0 || !strings[i + 1] || !strings[i + 2]) throw new Error(`path "${p.label}" not found`);
-      return { ...p, headline: strings[i + 1], description: strings[i + 2] };
+      const candidates = p.label === "I own an asset" ? [p.label, "I own a property"] : [p.label];
+      const label = candidates.find((c) => strings.includes(c));
+      const i = label ? strings.indexOf(label) : -1;
+      if (i < 0 || !label || !strings[i + 1] || !strings[i + 2]) throw new Error(`path "${p.label}" not found`);
+      return { ...p, label, headline: strings[i + 1], description: strings[i + 2] };
     });
     if (!summary) throw new Error("summary not found");
-    const taglineParts = ["Buy property.", "Lend against it.", "Raise without selling."].filter((t) => strings.includes(t));
+    const assetTagline = ["Buy assets.", "Lend against them.", "Raise without selling."].filter((t) => strings.includes(t));
+    const propertyTagline = ["Buy property.", "Lend against it.", "Raise without selling."].filter((t) => strings.includes(t));
+    const taglineParts = assetTagline.length === 3 ? assetTagline : propertyTagline;
     overview = {
       ...OVERVIEW_FALLBACK,
       tagline: taglineParts.length === 3 ? taglineParts.join(" ") : OVERVIEW_FALLBACK.tagline,
@@ -86,16 +92,17 @@ async function getOverview(includeFaqs: boolean) {
     positioning: POSITIONING,
     ...overview,
     protocol:
-      "Phase 1 of the Settley protocol is live: tokenised property purchases and onchain deed recording on Base (see get_settley_protocol).",
+      "Phase 1 proof of concept: tokenised property purchases and onchain deed recording on Base (see get_settley_protocol).",
     contact: { general: CONTACTS.general },
     links: {
       website: URLS.site,
+      listings: URLS.listings,
       faqs: URLS.faqs,
       protocol: URLS.protocol,
       docs: URLS.docs,
       x: URLS.x,
     },
-    pricingNote: "Settley's public site does not state pricing or fees. Minimums vary by property, structure and jurisdiction.",
+    pricingNote: "Settley's public site does not state pricing or fees. Minimums can vary by asset, structure and jurisdiction.",
   };
 
   if (includeFaqs) {
@@ -333,6 +340,7 @@ function getLinks() {
   return {
     website: URLS.site,
     pages: {
+      listings: URLS.listings,
       faqs: URLS.faqs,
       protocol: URLS.protocol,
       whitepaperPdf: URLS.whitepaper,

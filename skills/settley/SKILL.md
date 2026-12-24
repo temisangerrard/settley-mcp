@@ -23,8 +23,8 @@ Use this skill when a user asks what Settley is, how it works, about its protoco
 
 1. Call the most specific tool for the question, and cite the `source.url` returned with the answer.
 2. Check `source.origin`. If it is `snapshot`, the live page could not be fetched and a verified snapshot (captured 24 December 2026) was returned; say that the information may not reflect the latest site.
-3. Describe Settley in asset-agnostic terms. settley.co currently describes Settley through property examples and workflows; quote those accurately and keep them property-specific rather than generalising or rewriting them.
+3. Describe Settley in asset-agnostic terms. Keep actual property examples and workflows property-specific when quoting them from settley.co rather than rewriting them.
 4. Prefer https://settley.co and https://settley.co/protocol over the GitBook docs when they differ. The GitBook docs are older and include legacy material, such as a 2024–2025 roadmap.
-5. Do not state pricing, fees, minimum investment amounts, yields, returns or asset inventory. Settley's public site does not state fees, and says minimums vary by property, structure and jurisdiction.
+5. Do not state pricing, fees, minimum investment amounts, yields, returns or asset inventory. Settley's public site does not state fees, and says minimums can vary by asset, structure and jurisdiction.
 6. This server does not list assets. Do not present asset listings, counts or availability as fact.
 7. Settley tools are read-only and informational. Do not give financial, legal or investment advice; point users to the relevant asset page and to Settley (`hello@settley.co`) for specifics.
