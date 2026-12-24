@@ -2,8 +2,10 @@
 /**
  * Settley MCP server (read-only, stdio).
  *
- * Exposes verified public information about Settley from settley.co and
- * Settley's GitBook docs. It performs no writes, needs no authentication and
+ * Exposes verified public information about Settley, asset-agnostic
+ * infrastructure for fractional real-world asset (RWA) ownership and onchain
+ * deed and settlement recording on Base, from settley.co and Settley's GitBook
+ * docs. It performs no writes, needs no authentication and
  * never touches wallets, accounts or private data.
  *
  * The public properties feed is intentionally not exposed: at the time of
@@ -19,6 +21,7 @@ import {
   DOCS_INDEX_FALLBACK,
   FAQS_FALLBACK,
   OVERVIEW_FALLBACK,
+  POSITIONING,
   PROTOCOL_FALLBACK,
   URLS,
   type Faq,
@@ -80,6 +83,7 @@ async function getOverview(includeFaqs: boolean) {
 
   const result: Record<string, unknown> = {
     name: "Settley",
+    positioning: POSITIONING,
     ...overview,
     protocol:
       "Phase 1 of the Settley protocol is live: tokenised property purchases and onchain deed recording on Base (see get_settley_protocol).",
@@ -359,7 +363,7 @@ export function createServer(): McpServer {
     { name: "settley", version: VERSION },
     {
       instructions:
-        "Read-only information about Settley (fractional property ownership and onchain deed recording on Base), sourced from settley.co and Settley's GitBook docs. Always cite the source URL returned with each answer. Settley's site states no pricing or fees; do not invent any.",
+        "Read-only information about Settley: Buy assets. Lend against them. Raise without selling. Settley is asset-agnostic infrastructure for fractional real-world asset (RWA) ownership and onchain deed and settlement recording on Base, spanning assets from property to physical commodities. Describe Settley in these asset-agnostic terms, while keeping property examples and workflows quoted from settley.co property-specific. Sources are settley.co and Settley's GitBook docs. Always cite the source URL returned with each answer. Settley's site states no pricing or fees; do not invent any.",
     },
   );
 
@@ -368,7 +372,7 @@ export function createServer(): McpServer {
     {
       title: "Settley overview",
       description:
-        "Overview of Settley: what it is, the three paths (property owners, buyers/investors, asset deployers), protocol status summary, official links and contact email. Optionally includes the FAQs.",
+"Overview of Settley, asset-agnostic fractional real-world asset (RWA) ownership and onchain deed and settlement infrastructure on Base: Settley's asset-agnostic positioning, what settley.co says, the three paths as published on settley.co (asset owners, buyers/investors, asset deployers), protocol status summary, official links and contact email. Optionally includes the FAQs.",
       inputSchema: {
         include_faqs: z.boolean().optional().describe("Include Settley's FAQs in the response (default false)."),
       },
@@ -382,7 +386,7 @@ export function createServer(): McpServer {
     {
       title: "Settley protocol and status",
       description:
-        "Settley's protocol paper summary and current phase status from settley.co/protocol, including Phase 1 (tokenised property purchases and onchain deed recording on Base) and the whitepaper PDF link.",
+        "Settley's protocol paper summary (conditional liquidity infrastructure for illiquid real-world assets) and current phase status from settley.co/protocol, including Phase 1 (tokenised property purchases and onchain deed recording on Base) and the whitepaper PDF link.",
       inputSchema: {},
       annotations: READ_ONLY,
     },

@@ -1,6 +1,6 @@
 {
   "name": "settley",
-  "description": "Read-only Settley tools: overview, protocol and Phase 1 status on Base, FAQs, GitBook docs and official links.",
+  "description": "Read-only Settley tools for asset-agnostic fractional real-world asset (RWA) ownership and onchain deed and settlement infrastructure on Base: overview, protocol status, FAQs, GitBook docs and official links.",
   "version": "0.1.0",
   "author": {
     "name": "Settley",
@@ -12,11 +12,12 @@
   "license": "MIT",
   "keywords": [
     "settley",
-    "real-estate",
-    "property",
-    "fractional-ownership",
-    "base",
     "rwa",
+    "real-world-assets",
+    "fractional-ownership",
+    "commodities",
+    "property",
+    "base",
     "mcp"
   ]
 }

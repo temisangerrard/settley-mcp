@@ -1,8 +1,10 @@
 # settley-mcp
 
-Read-only [Model Context Protocol](https://modelcontextprotocol.io) server and plugin for [Settley](https://settley.co): fractional property ownership and onchain deed recording on Base.
+Read-only [Model Context Protocol](https://modelcontextprotocol.io) server and plugin for [Settley](https://settley.co): asset-agnostic fractional real-world asset (RWA) ownership and onchain deed and settlement infrastructure on Base.
 
-Settley gives property owners a way to raise capital without selling the whole asset, buyers a way to own a legally structured share of a property, and asset deployers a way to bring property inventory to qualified buyers and lenders.
+**Buy assets. Lend against them. Raise without selling.**
+
+Settley spans real-world assets from property to physical commodities, rather than real estate alone. It gives asset owners a way to raise capital without selling the whole asset, buyers a way to own a legally structured share of an asset, and asset deployers a way to bring assets to qualified buyers and lenders. settley.co currently describes Settley through property examples and workflows; this server quotes that text as published.
 
 ## What it does
 
@@ -10,7 +12,7 @@ The server answers questions about Settley using Settley's public pages and docu
 
 | Tool | Description | Source |
 | --- | --- | --- |
-| `get_settley_overview` | What Settley is, the three paths (property owners, buyers/investors, asset deployers), official links and contact email. Optional `include_faqs`. | https://settley.co |
+| `get_settley_overview` | Settley's asset-agnostic positioning, what settley.co says, the three paths as published on settley.co (asset owners, buyers/investors, asset deployers), official links and contact email. Optional `include_faqs`. | https://settley.co |
 | `get_settley_protocol` | Protocol paper summary and current phase status, including Phase 1 (tokenised property purchases and onchain deed recording on Base). | https://settley.co/protocol |
 | `get_settley_faqs` | Settley's FAQs, with an optional `keyword` filter. | https://settley.co/faqs |
 | `get_settley_docs` | List, read (`page`) or search (`query`) Settley's GitBook documentation. | https://settley.gitbook.io/settley |
@@ -20,7 +22,7 @@ Every response includes the source URL and whether the content came from the liv
 
 ### Scope
 
-- Property listings are intentionally **not** exposed by this server.
+- Asset listings are intentionally **not** exposed by this server.
 - Settley's public site does not state pricing or fees, and says minimums vary by property, structure and jurisdiction. The server does not add any.
 - Settley's GitBook documentation is older than settley.co. Where they differ, settley.co and settley.co/protocol are the current sources.
 

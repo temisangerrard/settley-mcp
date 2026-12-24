@@ -1,7 +1,7 @@
 {
   "name": "settley-mcp",
   "version": "0.1.0",
-  "description": "Read-only MCP server and plugin for Settley: fractional property ownership and onchain deed recording on Base.",
+  "description": "Read-only MCP server and plugin for Settley: asset-agnostic fractional real-world asset (RWA) ownership and onchain deed and settlement infrastructure on Base. Buy assets. Lend against them. Raise without selling.",
   "license": "MIT",
   "author": "Temisan Gerrard Agbajoh",
   "homepage": "https://settley.co",
@@ -16,7 +16,10 @@
     "mcp",
     "model-context-protocol",
     "settley",
-    "real-estate",
+    "rwa",
+    "real-world-assets",
+    "fractional-ownership",
+    "commodities",
     "property",
     "base",
     "plugin"

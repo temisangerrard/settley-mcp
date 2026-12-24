@@ -25,6 +25,19 @@ export const CONTACTS = {
   faqsContact: "temisan@settley.co",
 } as const;
 
+/**
+ * Settley's own asset-agnostic positioning, used for the framing this server adds.
+ * Text quoted from settley.co (below) is kept exactly as published; settley.co
+ * currently describes Settley through property examples and workflows.
+ */
+export const POSITIONING = {
+  tagline: "Buy assets. Lend against them. Raise without selling.",
+  summary:
+    "Settley is asset-agnostic infrastructure for fractional real-world asset (RWA) ownership and onchain deed and settlement recording on Base, spanning assets from property to physical commodities rather than real estate alone.",
+  note:
+    "Quoted settley.co text below is reproduced as published. settley.co currently describes Settley through property examples and workflows.",
+} as const;
+
 export interface Faq {
   question: string;
   answer: string;
